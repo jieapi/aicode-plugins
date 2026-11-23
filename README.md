@@ -46,6 +46,6 @@ npm run package
 npm run package -- jieapi.cpa-gateway
 ```
 
-产物写入 `dist-zip/`。压缩包根目录直接包含 `plugin.json`，页面、图标、工具 schema 和运行时入口按清单引用自动收集。
+产物写入 `.artifacts/`。压缩包根目录直接包含 `plugin.json`，页面、图标、工具 schema 和运行时入口按清单引用自动收集。
 
 插件商店索引位于 `jieapi/AiCode-Plugins-Store`；多个插件可以共享本仓库，但每个插件必须发布独立的 ZIP 资产。

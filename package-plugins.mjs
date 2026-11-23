@@ -6,7 +6,7 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const OUTPUT_DIR = path.join(ROOT, 'dist-zip');
+const OUTPUT_DIR = path.join(ROOT, '.artifacts');
 
 async function exists(file) {
   try {

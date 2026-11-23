@@ -100,7 +100,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.plugin.outputs.id }}_${{ steps.plugin.outputs.version }}
-          path: dist-zip/${{ steps.plugin.outputs.id }}_${{ steps.plugin.outputs.version }}.zip
+          path: .artifacts/${{ steps.plugin.outputs.id }}_${{ steps.plugin.outputs.version }}.zip
           if-no-files-found: error
 
       - name: Create GitHub Release
@@ -109,6 +109,6 @@ jobs:
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ steps.plugin.outputs.id }} ${{ steps.plugin.outputs.version }}
-          files: dist-zip/${{ steps.plugin.outputs.id }}_${{ steps.plugin.outputs.version }}.zip
+          files: .artifacts/${{ steps.plugin.outputs.id }}_${{ steps.plugin.outputs.version }}.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

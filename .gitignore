@@ -5,7 +5,7 @@
 .DS_Store
 
 # Generated release archives
-dist-zip/
+.artifacts/
 cpa-gateway/dist/
 
 # Generated output from the old standalone desktop-pet build
