@@ -1,0 +1,10 @@
+{
+  "name": "aicode-plugins",
+  "private": true,
+  "description": "AiCode official plugin monorepo",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "node typecheck.mjs",
+    "package": "node package-plugins.mjs"
+  }
+}

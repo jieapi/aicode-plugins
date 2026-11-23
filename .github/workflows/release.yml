@@ -1,0 +1,114 @@
+name: Release plugin
+
+on:
+  push:
+    tags:
+      - 'plugin/**'
+  workflow_dispatch:
+    inputs:
+      plugin:
+        description: Plugin directory name or plugin ID
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Resolve plugin
+        id: plugin
+        shell: bash
+        env:
+          INPUT_PLUGIN: ${{ inputs.plugin }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" == refs/tags/plugin/*/* ]]; then
+            ref="${GITHUB_REF_NAME#plugin/}"
+            requested="${ref%/*}"
+            tag_version="${ref##*/}"
+          else
+            requested="$INPUT_PLUGIN"
+            tag_version=""
+          fi
+
+          if [[ -f "$requested/plugin.json" ]]; then
+            dir="$requested"
+          else
+            dir=""
+            for candidate in */plugin.json; do
+              candidate_dir="${candidate%/plugin.json}"
+              candidate_id=$(node -p "require('./$candidate').id")
+              if [[ "$candidate_id" == "$requested" ]]; then
+                dir="$candidate_dir"
+                break
+              fi
+            done
+          fi
+          test -n "$dir"
+          test -f "$dir/plugin.json"
+
+          plugin_id=$(node -p "require('./$dir/plugin.json').id")
+          version=$(node -p "require('./$dir/plugin.json').version")
+          if [[ -n "$tag_version" && "$tag_version" != "$version" ]]; then
+            echo "tag version ($tag_version) does not match plugin.json ($version)"
+            exit 1
+          fi
+
+          {
+            echo "dir=$dir"
+            echo "id=$plugin_id"
+            echo "version=$version"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Install plugin dependencies
+        if: hashFiles(format('{0}/package-lock.json', steps.plugin.outputs.dir)) != ''
+        run: npm ci --prefix "${{ steps.plugin.outputs.dir }}" --no-audit --no-fund
+
+      - name: Typecheck plugin
+        env:
+          PLUGIN_DIR: ${{ steps.plugin.outputs.dir }}
+        run: |
+          if [[ -f "$PLUGIN_DIR/package.json" ]] && node -e "const p=require('./$PLUGIN_DIR/package.json'); process.exit(p.scripts?.typecheck ? 0 : 1)"; then
+            npm --prefix "$PLUGIN_DIR" run typecheck
+          fi
+
+      - name: Build plugin
+        env:
+          PLUGIN_DIR: ${{ steps.plugin.outputs.dir }}
+        run: |
+          if [[ -f "$PLUGIN_DIR/package.json" ]] && node -e "const p=require('./$PLUGIN_DIR/package.json'); process.exit(p.scripts?.build ? 0 : 1)"; then
+            npm --prefix "$PLUGIN_DIR" run build
+          fi
+
+      - name: Package plugin
+        env:
+          PLUGIN_DIR: ${{ steps.plugin.outputs.dir }}
+        run: node package-plugins.mjs "$PLUGIN_DIR"
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.plugin.outputs.id }}_${{ steps.plugin.outputs.version }}
+          path: dist-zip/${{ steps.plugin.outputs.id }}_${{ steps.plugin.outputs.version }}.zip
+          if-no-files-found: error
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ steps.plugin.outputs.id }} ${{ steps.plugin.outputs.version }}
+          files: dist-zip/${{ steps.plugin.outputs.id }}_${{ steps.plugin.outputs.version }}.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

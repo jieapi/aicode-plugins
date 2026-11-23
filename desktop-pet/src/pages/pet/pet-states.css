@@ -1,0 +1,366 @@
+/* ====== 状态 1：思考中（多套动作轮播：托腮 / 问号左右张望 / 眯眼灵感） ====== */
+.pet.thinking { animation: think 2.6s ease-in-out infinite; }
+.pet.thinking .eye { animation: blink 2.2s ease-in-out infinite; }
+.pet.thinking .brow { opacity: .85; }
+.pet.thinking .brow.left { transform: rotate(-10deg) translateY(1px); }
+.pet.thinking .brow.right { transform: rotate(12deg) translateY(-2px); }
+.pet.thinking .mouth {
+  left: 10px;
+  top: 14px;
+  width: 8px;
+  height: 2px;
+  border-radius: 2px;
+  border-bottom: 0;
+  background: #5b3420;
+  transform: rotate(-10deg);
+  opacity: .85;
+}
+.pet.thinking .tail { animation: tail var(--tail-duration, 2.1s) ease-in-out infinite; }
+
+.pet.thinking.think-chin .thought { opacity: 1; }
+.pet.thinking.think-chin .face { animation: look-up 3.4s ease-in-out infinite; }
+.pet.thinking.think-chin .paw.right {
+  z-index: 2;
+  right: 28px;
+  bottom: 36px;
+  animation: chin-rub 1.8s ease-in-out infinite;
+}
+
+.pet.thinking.think-question .question {
+  opacity: 1;
+  animation: question-bob 1.2s ease-in-out infinite;
+}
+.pet.thinking.think-question .face { animation: look-around 2.6s ease-in-out infinite; }
+.pet.thinking.think-question .ear.left { animation: ear-perked-left 2.6s ease-in-out infinite; }
+.pet.thinking.think-question .ear.right { animation: ear-perked-right 2.6s ease-in-out infinite; }
+.pet.thinking.think-question .brow.left { transform: rotate(-14deg) translateY(-1px); }
+.pet.thinking.think-question .brow.right { transform: rotate(16deg) translateY(-3px); }
+
+.pet.thinking.think-scan .thought { opacity: 1; }
+.pet.thinking.think-scan .bulb { opacity: 1; animation: bulb-glow 1.5s ease-in-out infinite; }
+.pet.thinking.think-scan .eye { height: 7px; top: 17px; border-radius: 4px; animation: none; }
+.pet.thinking.think-scan .face { animation: look-up 2.8s ease-in-out infinite; }
+.pet.thinking.think-scan .paw.left {
+  z-index: 2;
+  left: 30px;
+  bottom: 32px;
+  transform: rotate(28deg);
+}
+
+/* ====== 状态 2：工作中（单手稳稳敲击+概率抛接 / 身前双手狂敲 / 专注盯屏） ====== */
+.pet.working { animation: work-idle 1.4s ease-in-out infinite; }
+.pet.working .tool { opacity: 1; }
+.pet.working .tail { animation: wag var(--tail-duration, 1.6s) ease-in-out infinite; }
+
+.pet.working.work-typing { animation: work-typing-body .34s ease-in-out infinite; }
+.pet.working.work-typing .tool {
+  z-index: 2;
+  right: auto;
+  left: 50%;
+  bottom: 18px;
+  width: 50px;
+  height: 20px;
+  transform: translateX(-50%);
+  animation: keyboard-bounce .34s ease-in-out infinite;
+}
+.pet.working.work-typing .paw.left {
+  z-index: 3;
+  left: 44px;
+  bottom: 24px;
+  animation: fast-tap-left .22s ease-in-out infinite;
+}
+.pet.working.work-typing .paw.right {
+  z-index: 3;
+  right: 44px;
+  bottom: 24px;
+  animation: fast-tap-right .22s ease-in-out .11s infinite;
+}
+.pet.working.work-typing .face {
+  transform: translateY(3px);
+  animation: look-typing .9s ease-in-out infinite;
+}
+
+.pet.working.work-focus { animation: focus-lean 2s ease-in-out infinite; }
+.pet.working.work-focus .tool {
+  z-index: 2;
+  right: auto;
+  left: 50%;
+  bottom: 18px;
+  width: 50px;
+  height: 20px;
+  transform: translateX(-50%);
+}
+.pet.working.work-focus .paw.left {
+  z-index: 3;
+  left: 46px;
+  bottom: 22px;
+  transform: rotate(12deg);
+}
+.pet.working.work-focus .paw.right {
+  z-index: 3;
+  right: 46px;
+  bottom: 22px;
+  transform: rotate(-12deg);
+}
+.pet.working.work-focus .brow { opacity: .85; }
+.pet.working.work-focus .brow.left { transform: rotate(10deg) translateY(2px); }
+.pet.working.work-focus .brow.right { transform: rotate(-10deg) translateY(2px); }
+.pet.working.work-focus .face { transform: translateY(2px); animation: none; }
+
+.pet.working.work-right .tool { animation: tool-tap-right .68s ease-in-out infinite; }
+.pet.working.work-right .paw.right { animation: paw-tap .68s ease-in-out infinite; }
+.pet.working.work-right .face { transform: translate(3px, 2px) rotate(2deg); animation: none; }
+
+.pet.working.work-left .tool { animation: tool-tap-left .68s ease-in-out infinite; }
+.pet.working.work-left .paw.left { animation: paw-tap .68s ease-in-out infinite; }
+.pet.working.work-left .face { transform: translate(-3px, 2px) rotate(-2deg); animation: none; }
+
+.pet.working.toss-to-left .tool { animation: toss-left .82s cubic-bezier(.3, .7, .4, 1) forwards; }
+.pet.working.toss-to-left .paw.right { animation: paw-throw-right .82s ease-out; }
+.pet.working.toss-to-left .paw.left { animation: paw-catch-left .82s ease-in-out; }
+.pet.working.toss-to-left .face { animation: look-toss-left .82s ease-in-out; }
+
+.pet.working.toss-to-right .tool { animation: toss-right .82s cubic-bezier(.3, .7, .4, 1) forwards; }
+.pet.working.toss-to-right .paw.left { animation: paw-throw-left .82s ease-out; }
+.pet.working.toss-to-right .paw.right { animation: paw-catch-right .82s ease-in-out; }
+.pet.working.toss-to-right .face { animation: look-toss-right .82s ease-in-out; }
+
+/* ====== 生理状态叠加：疲惫困倦（不因工作/思考数据下发而被覆盖） ====== */
+.pet.fatigue-drowsy .eye { height: 14px; top: 14px; }
+.pet.fatigue-drowsy .ear { animation: none; }
+.pet.fatigue-drowsy .ear.left { transform: rotate(-26deg) translateY(3px); }
+.pet.fatigue-drowsy .ear.right { transform: rotate(26deg) scaleX(-1) translateY(3px); }
+
+.pet.fatigue-exhausted .body { filter: saturate(.78) brightness(.96); }
+.pet.fatigue-exhausted .eye { height: 10px; top: 16px; border-radius: 6px; }
+.pet.fatigue-exhausted .ear { animation: none; }
+.pet.fatigue-exhausted .ear.left { transform: rotate(-38deg) translateY(6px); }
+.pet.fatigue-exhausted .ear.right { transform: rotate(38deg) scaleX(-1) translateY(6px); }
+.pet.fatigue-exhausted .brow { opacity: .65; }
+.pet.fatigue-exhausted .brow.left { transform: rotate(-12deg) translateY(2px); }
+.pet.fatigue-exhausted .brow.right { transform: rotate(12deg) translateY(2px); }
+
+.pet.craving .mouth {
+  width: 10px;
+  left: 9px;
+  border-radius: 50%;
+  border-bottom: 2px solid #5b3420;
+}
+
+/* ====== 状态 3：开心（月牙笑眼、爱心、星芒、跳跃/摇尾） ====== */
+.pet.happy { animation: happy-dance 1.3s ease-in-out infinite; }
+.pet.happy .sparkle { opacity: 1; animation: sparkle .9s ease-in-out infinite; }
+.pet.happy .hearts { opacity: 1; }
+.pet.happy .hearts i { animation: float-heart 1.3s ease-out infinite; }
+.pet.happy .hearts i:nth-child(2) { animation-delay: .45s; }
+.pet.happy .eye {
+  height: 10px;
+  top: 16px;
+  background: transparent;
+  border-top: 3.5px solid #392414;
+  border-radius: 50% 50% 0 0;
+  animation: none;
+}
+.pet.happy .mouth {
+  width: 16px;
+  height: 8px;
+  left: 6px;
+  border-bottom: 2.5px solid #5b3420;
+  opacity: 1;
+}
+.pet.happy .cheek { background: rgba(236, 92, 112, .65); transform: scale(1.15); }
+.pet.happy .tail { animation: wag var(--tail-duration, .85s) ease-in-out infinite; }
+
+/* ====== 状态 4：生气（飞机耳、倒八字眉、炸毛尾、怒气纹） ====== */
+.pet.angry { animation: angry-tremble .35s ease-in-out infinite; }
+.pet.angry .anger-mark { opacity: 1; animation: anger-pulse .7s ease-in-out infinite; }
+.pet.angry .ear { animation: none; }
+.pet.angry .ear.left { transform: rotate(-64deg) translate(-4px, 12px); }
+.pet.angry .ear.right { transform: rotate(64deg) scaleX(-1) translate(-4px, 12px); }
+.pet.angry .brow { opacity: 1; }
+.pet.angry .brow.left { transform: rotate(22deg) translateY(2px); }
+.pet.angry .brow.right { transform: rotate(-22deg) translateY(2px); }
+.pet.angry .eye { height: 14px; top: 15px; animation: none; }
+.pet.angry .mouth {
+  left: 8px;
+  top: 14px;
+  width: 12px;
+  height: 6px;
+  border-bottom: 0;
+  border-top: 2.5px solid #5b3420;
+  border-radius: 8px 8px 0 0;
+  opacity: 1;
+}
+.pet.angry .cheek { background: rgba(242, 74, 74, .65); }
+.pet.angry .tail {
+  height: 22px;
+  background: #c96428;
+  animation: wag var(--tail-duration, .58s) ease-in-out infinite;
+}
+
+/* ====== 状态 5：渐进委屈（小委屈 pout -> 深度委屈 sad） ====== */
+.pet.pout { animation: sad-droop 3.6s ease-in-out infinite; }
+.pet.pout .body { filter: grayscale(.14) brightness(.98); }
+.pet.pout .ear { animation: none; }
+.pet.pout .ear.left { transform: rotate(-34deg) translateY(5px); }
+.pet.pout .ear.right { transform: rotate(34deg) scaleX(-1) translateY(5px); }
+.pet.pout .brow { opacity: .75; }
+.pet.pout .brow.left { transform: rotate(-12deg) translateY(1px); }
+.pet.pout .brow.right { transform: rotate(12deg) translateY(1px); }
+.pet.pout .eye { height: 15px; top: 14px; animation: blink 4.2s ease-in-out infinite; }
+.pet.pout .mouth {
+  left: 10px;
+  top: 14px;
+  width: 8px;
+  height: 4px;
+  border-bottom: 0;
+  border-top: 2px solid #5b3420;
+  border-radius: 6px 6px 0 0;
+  opacity: .8;
+}
+.pet.pout .tail { animation: tail var(--tail-duration, 3.8s) ease-in-out infinite; }
+
+/* ====== 状态 5b：深度委屈 / 失落（垂耳、泪滴、撇嘴、灰暗） ====== */
+.pet.sad { animation: sad-droop 3.2s ease-in-out infinite; }
+.pet.sad .body { filter: grayscale(.32) brightness(.95); }
+.pet.sad .ear { animation: none; }
+.pet.sad .ear.left { transform: rotate(-52deg) translateY(10px); }
+.pet.sad .ear.right { transform: rotate(52deg) scaleX(-1) translateY(10px); }
+.pet.sad .brow { opacity: .9; }
+.pet.sad .brow.left { transform: rotate(-18deg) translateY(1px); }
+.pet.sad .brow.right { transform: rotate(18deg) translateY(1px); }
+.pet.sad .eye { height: 14px; top: 15px; animation: none; }
+.pet.sad .tear { opacity: .95; animation: tear-drop 1.6s ease-in-out infinite; }
+.pet.sad .mouth {
+  left: 8px;
+  top: 14px;
+  width: 12px;
+  height: 6px;
+  border-bottom: 0;
+  border-top: 2px solid #5b3420;
+  border-radius: 8px 8px 0 0;
+  opacity: .9;
+}
+.pet.sad .tail { animation: none; transform: rotate(28deg); }
+
+/* ====== 状态 6：饥饿（眼巴巴、空碗、委屈垂耳、轻晃） ====== */
+.pet.hungry { animation: hungry-sway 2.2s ease-in-out infinite; }
+.pet.hungry .bowl { opacity: 1; animation: bowl-shake 2.2s ease-in-out infinite; }
+.pet.hungry .ear { animation: none; }
+.pet.hungry .ear.left { transform: rotate(-36deg) translateY(5px); }
+.pet.hungry .ear.right { transform: rotate(36deg) scaleX(-1) translateY(5px); }
+.pet.hungry .brow { opacity: .85; }
+.pet.hungry .brow.left { transform: rotate(-16deg); }
+.pet.hungry .brow.right { transform: rotate(16deg); }
+.pet.hungry .eye { width: 15px; height: 20px; top: 10px; animation: blink 3.5s ease-in-out infinite; }
+.pet.hungry .eye::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff;
+}
+.pet.hungry .mouth {
+  left: 10px;
+  top: 13px;
+  width: 8px;
+  height: 6px;
+  border-radius: 50%;
+  border: 2px solid #5b3420;
+  opacity: .85;
+}
+.pet.hungry .paw.left { left: 48px; bottom: 26px; transform: rotate(18deg); }
+.pet.hungry .paw.right { right: 48px; bottom: 26px; transform: rotate(-18deg); }
+.pet.hungry .tail { animation: tail var(--tail-duration, 3.8s) ease-in-out infinite; }
+
+/* ====== 状态 7：吃饭中 ====== */
+.pet.feeding { animation: eat .65s ease-in-out infinite; }
+.pet.feeding .food { opacity: 1; }
+.pet.feeding .eye { animation: none; transform: scaleY(.5); }
+.pet.feeding .muzzle { animation: chew .32s ease-in-out infinite; }
+.pet.feeding .tail { animation: wag var(--tail-duration, .85s) ease-in-out infinite; }
+
+/* ====== 状态 8：睡眠 ====== */
+.pet.sleep { opacity: .76; filter: saturate(.68); animation: breathe 4.6s ease-in-out infinite; }
+.pet.sleep .eye { height: 3px; top: 18px; border-radius: 4px; animation: none; }
+.pet.sleep .face { animation: none; }
+.pet.sleep .ear { animation: none; }
+.pet.sleep .tail { animation: none; transform: rotate(38deg); }
+.pet.sleep .zzz { opacity: 1; animation: float 2s ease-in-out infinite; }
+
+/* ====== 多套待机微动作 ====== */
+.pet.idle-yawn { animation: yawn-body 2.6s ease-in-out; }
+.pet.idle-yawn .eye { height: 3px; top: 17px; border-radius: 4px; animation: none; }
+.pet.idle-yawn .mouth {
+  left: 9px;
+  top: 12px;
+  width: 11px;
+  height: 9px;
+  border: 0;
+  border-radius: 50%;
+  background: #873a2c;
+  opacity: .9;
+}
+
+.pet.idle-drowsy { animation: drowsy-nod 3.2s ease-in-out; }
+.pet.idle-drowsy .eye { height: 5px; top: 17px; border-radius: 4px; animation: none; }
+.pet.idle-drowsy .face { animation: none; }
+.pet.idle-drowsy .tail { animation: tail 4s ease-in-out infinite; }
+
+.pet.idle-rub { animation: think 1.4s ease-in-out 2; }
+.pet.idle-rub .eye.right { height: 3px; top: 17px; border-radius: 4px; animation: none; }
+.pet.idle-rub .paw.right {
+  z-index: 2;
+  right: 34px;
+  bottom: 62px;
+  animation: paw-rub-eye .55s ease-in-out infinite;
+}
+
+.pet.idle-look .face { animation: look-around 3.2s ease-in-out; }
+.pet.idle-look .ear.left { animation: ear-perked-left 3.2s ease-in-out; }
+.pet.idle-look .ear.right { animation: ear-perked-right 3.2s ease-in-out; }
+
+.pet.idle-lick { animation: think 1.4s ease-in-out 2; }
+.pet.idle-lick .eye { height: 4px; top: 17px; border-radius: 4px; animation: none; }
+.pet.idle-lick .paw.left {
+  left: 44px;
+  bottom: 56px;
+  animation: paw-lick .65s ease-in-out infinite;
+}
+
+.pet.idle-wag { animation: happy-dance 1.3s ease-in-out 2; }
+.pet.idle-wag .tail { animation: wag var(--tail-duration, .88s) ease-in-out infinite; }
+
+.pet.idle-stretch { animation: stretch-body 2.6s ease-in-out; }
+.pet.idle-stretch .paw.left { transform: translate(-8px, 3px) rotate(-14deg); }
+.pet.idle-stretch .paw.right { transform: translate(8px, 3px) rotate(14deg); }
+.pet.idle-stretch .tail { transform: rotate(-68deg); }
+
+/* ====== 交互瞬时动画（点击、拖曳、晃动、冒爱心） ====== */
+.pet.bouncing { animation: hop .75s ease; }
+.pet.bouncing .tail { animation: wag var(--tail-duration, .85s) ease-in-out infinite; }
+.pet.dragging { animation: dangle .85s ease-in-out infinite; }
+.pet.dragging .tail { animation: wag var(--tail-duration, .95s) ease-in-out infinite; }
+.pet.dragging .ear { animation-play-state: paused; }
+.pet.landing { animation: land .42s ease-out; }
+.pet.nudging { animation: nudge .42s ease; }
+.pet.loving .hearts { opacity: 1; }
+.pet.loving .hearts i { animation: float-heart 1.2s ease-out; }
+.pet.loving .hearts i:nth-child(2) { animation-delay: .22s; }
+.pet.loving .cheek { background: rgba(236, 92, 112, .65); }
+.pet.yawning { animation: yawn-body 2.6s ease-in-out; }
+.pet.yawning .eye { height: 3px; top: 17px; border-radius: 4px; animation: none; }
+.pet.yawning .mouth {
+  left: 9px;
+  top: 12px;
+  width: 11px;
+  height: 9px;
+  border: 0;
+  border-radius: 50%;
+  background: #873a2c;
+  opacity: .9;
+  transform: none;
+}

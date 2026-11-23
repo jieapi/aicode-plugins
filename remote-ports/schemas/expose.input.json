@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "properties": {
+    "port": {
+      "type": "integer",
+      "description": "服务器上正在监听的端口，例如 5173。"
+    },
+    "host": {
+      "type": "string",
+      "description": "从服务器视角解析的目标主机，默认 127.0.0.1；需要访问服务器内网的其他机器时填它的 IP 或域名。"
+    },
+    "localPort": {
+      "type": "integer",
+      "description": "手机侧的本地端口。省略时与 port 相同，被占用会向后顺延，以返回值为准。"
+    }
+  },
+  "required": ["port"]
+}

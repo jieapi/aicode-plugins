@@ -1,0 +1,53 @@
+{
+  "manifestVersion": 1,
+  "id": "jieapi.remote-ports",
+  "name": {
+    "default": "Remote Ports",
+    "zh-CN": "远程端口",
+    "en": "Remote Ports"
+  },
+  "version": "1.0.0",
+  "publisher": "jieapi",
+  "repository": "https://github.com/jieapi/aicode-plugins",
+  "description": {
+    "default": "Expose ports from the remote SSH server on the phone's loopback, so the AI and the on-device browser can open dev servers behind NAT.",
+    "zh-CN": "把远程 SSH 服务器上的端口映射到手机本地，让 AI 与手机上的浏览器能打开 NAT 后面的开发服务器。"
+  },
+  "license": "MIT",
+  "engines": {
+    "pluginApi": "^1.0.0"
+  },
+  "runtime": {
+    "type": "javascript",
+    "entry": "dist/main.js"
+  },
+  "contributes": {
+    "tools": [
+      {
+        "id": "expose-port",
+        "title": {
+          "default": "Expose Port",
+          "zh-CN": "映射远程端口"
+        },
+        "description": {
+          "default": "Map a port on the remote server to the phone's 127.0.0.1 and return an openable URL. Call this right after starting any local service (dev server, preview server) in remote SSH mode, otherwise the user cannot reach that port. The same host/port from the same plugin reuses the existing mapping.",
+          "zh-CN": "把远程服务器上的端口映射到手机 127.0.0.1，并返回可直接打开的地址。远程 SSH 模式下启动任何本地服务（dev server、预览服务器）后必须调用，否则用户访问不到该端口。同一目标端口重复调用会复用已有映射。"
+        },
+        "inputSchema": "schemas/expose.input.json",
+        "handler": "tools.expose"
+      }
+    ],
+    "uiEntries": [
+      {
+        "id": "ports",
+        "title": {
+          "default": "Remote Ports",
+          "zh-CN": "远程端口"
+        },
+        "slot": "settings.environment",
+        "page": "pages/ports.html",
+        "icon": "globe"
+      }
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>远程端口</title>
+<link rel="stylesheet" href="/__aicode/theme.css">
+<link rel="stylesheet" href="/__aicode/ui.css">
+<style>
+  .page-content { padding: 8px 0 24px; }
+  .hint {
+    margin: 12px 16px;
+    color: var(--aicode-on-surface-variant);
+    font-size: calc(12px * var(--aicode-font-scale));
+    line-height: 1.6;
+  }
+  .aicode-error {
+    margin: 12px 16px;
+    color: var(--aicode-error);
+    font-size: calc(12px * var(--aicode-font-scale));
+  }
+</style>
+</head>
+<body>
+<div id="app" class="aicode-page" v-cloak>
+  <header class="aicode-page-header">
+    <aicode-icon-button label="返回" @click="handleBackButton">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+    </aicode-icon-button>
+    <h1 class="aicode-page-title">远程端口</h1>
+    <aicode-text-button @click="refresh">刷新</aicode-text-button>
+  </header>
+
+  <div class="page-content">
+    <aicode-group title="端口映射">
+      <template v-if="mappings.length">
+        <template v-for="(item, index) in mappings" :key="item.id">
+          <div v-if="index > 0" class="aicode-divider"></div>
+          <aicode-swipe-row @delete="close(item)">
+            <aicode-row
+              :title="'127.0.0.1:' + item.localPort"
+              :subtitle="'→ ' + item.remoteHost + ':' + item.remotePort"
+              :badge="item.direct ? '本地' : '隧道'"
+              @click="open(item)"></aicode-row>
+          </aicode-swipe-row>
+        </template>
+      </template>
+      <aicode-empty v-else text="暂无端口映射" />
+    </aicode-group>
+    <p class="hint">
+      远程 SSH 模式下，AI 启动开发服务器后会调用映射工具，把服务器端口接到手机。点条目即可打开，左滑删除可关闭映射。
+    </p>
+    <p v-if="error" class="aicode-error">{{ error }}</p>
+  </div>
+</div>
+
+<script src="/__aicode/vue.global.prod.js"></script>
+<script src="/__aicode/aicode-ui-vue.js"></script>
+<script src="/__aicode/aicode.js"></script>
+<script>
+  (function () {
+    'use strict';
+
+    var app = Vue.createApp({
+      data: function () {
+        return { mappings: [], error: '' };
+      },
+      mounted: function () {
+        var self = this;
+        this.refresh();
+        if (window.aicode && aicode.ui && aicode.ui.onBack) {
+          aicode.ui.onBack(this.handleBack);
+        }
+        if (window.aicode && aicode.events) {
+          aicode.events.on(function (event) {
+            if (!event || event.name !== 'ports.changed') return;
+            self.refresh();
+          });
+        }
+      },
+      methods: {
+        invoke: function (handler, args) {
+          if (!window.aicode || typeof aicode.invoke !== 'function') {
+            return Promise.reject(new Error('当前 APK 不支持插件运行时调用'));
+          }
+          return aicode.invoke(handler, args || {});
+        },
+        refresh: function () {
+          var self = this;
+          return this.invoke('ui.list').then(function (result) {
+            self.mappings = (result && result.mappings) || [];
+            self.error = '';
+          }).catch(function (error) {
+            self.error = '读取端口映射失败：' + (error.message || error);
+          });
+        },
+        open: function (item) {
+          aicode.ui.openUrl(item.url).catch(function (error) {
+            aicode.toast('打开失败：' + (error.message || error));
+          });
+        },
+        close: function (item) {
+          var self = this;
+          this.invoke('ui.close', { id: item.id }).then(function () {
+            return self.refresh();
+          }).catch(function (error) {
+            aicode.toast('关闭失败：' + (error.message || error));
+          });
+        },
+        handleBack: function () {
+          return false;
+        },
+        handleBackButton: function () {
+          aicode.ui.close().catch(function () {});
+        }
+      }
+    });
+    app.use(AicodeUI);
+    app.mount('#app');
+  })();
+</script>
+</body>
+</html>
