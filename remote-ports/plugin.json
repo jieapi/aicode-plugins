@@ -45,7 +45,7 @@
           "zh-CN": "远程端口"
         },
         "slot": "settings.environment",
-        "page": "pages/ports.html",
+        "page": "dist/pages/ports.html",
         "icon": "globe"
       }
     ]

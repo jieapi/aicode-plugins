@@ -6,6 +6,9 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_REPOSITORY = JSON.parse(
+  await readFile(path.join(ROOT, 'package.json'), 'utf8')
+).repository;
 
 async function exists(file) {
   try {
@@ -39,6 +42,8 @@ for (const entry of entries) {
   const manifestFile = path.join(dir, 'plugin.json');
   const packageFile = path.join(dir, 'package.json');
   if (!await exists(manifestFile) || !await exists(packageFile)) continue;
+  const manifest = JSON.parse(await readFile(manifestFile, 'utf8'));
+  if (manifest.repository !== ROOT_REPOSITORY) continue;
   const packageJson = JSON.parse(await readFile(packageFile, 'utf8'));
   if (packageJson.scripts?.typecheck) plugins.push({ name: entry.name, dir });
 }

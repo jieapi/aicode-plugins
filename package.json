@@ -1,6 +1,7 @@
 {
   "name": "aicode-plugins",
   "private": true,
+  "repository": "https://github.com/jieapi/aicode-plugins",
   "description": "AiCode official plugin monorepo",
   "scripts": {
     "build": "node build.mjs",

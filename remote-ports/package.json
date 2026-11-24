@@ -1,0 +1,19 @@
+{
+  "name": "aicode-plugin-remote-ports",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remote port forwarding plugin for AiCode",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run build && node test/runtime.test.cjs"
+  },
+  "dependencies": {
+    "@jieapi/plugin-sdk": "^0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.130",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.2"
+  }
+}

@@ -15,6 +15,7 @@ AiCode 官方插件 monorepo。每个一级子目录是一个独立插件，插�
 ```bash
 npm ci --prefix cpa-gateway
 npm ci --prefix desktop-pet
+npm ci --prefix remote-ports
 ```
 
 构建全部正式插件：
@@ -28,8 +29,6 @@ npm run build
 ```bash
 npm run build -- cpa-gateway
 ```
-
-没有源码构建脚本的插件会保留仓库中已有的构建产物，例如 `remote-ports`。
 
 ## 类型检查
 
