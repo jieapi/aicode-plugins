@@ -6,8 +6,7 @@
 
 # Generated release archives
 .artifacts/
-cpa-gateway/dist/
-remote-ports/dist/
+**/dist/
 
 # Generated output from the old standalone desktop-pet build
 # The monorepo build writes pages under desktop-pet/dist/pages/.
