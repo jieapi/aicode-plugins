@@ -1,0 +1,33 @@
+{
+  "manifestVersion": 1,
+  "id": "jieapi.plugin-guide",
+  "name": {
+    "default": "Plugin Dev & Release Guide",
+    "zh-CN": "插件开发与发布指南",
+    "en": "Plugin Dev & Release Guide"
+  },
+  "version": "1.0.0",
+  "publisher": "jieapi",
+  "repository": "https://github.com/jieapi/aicode-plugins",
+  "description": {
+    "default": "Two skills covering the full AiCode plugin lifecycle: repository layout, plugin.json, capability selection, SDK handlers and pages, developer sideloading, packaging limits, publishing the Release asset in your own repository, and the index pull request that lists the plugin in the store.",
+    "zh-CN": "两个技能覆盖 AiCode 插件的完整生命周期：仓库结构、plugin.json 清单、能力选型、SDK handler 与页面、开发者侧载、打包限制、在自有仓库发布 Release 资产，以及提交索引 PR 上架插件商店。"
+  },
+  "license": "MIT",
+  "icon": "icons/icon.png",
+  "engines": {
+    "pluginApi": "^1.0.0"
+  },
+  "contributes": {
+    "skills": [
+      {
+        "id": "plugin-dev",
+        "file": "skills/plugin-dev/SKILL.md"
+      },
+      {
+        "id": "plugin-release",
+        "file": "skills/plugin-release/SKILL.md"
+      }
+    ]
+  }
+}

@@ -6,7 +6,19 @@ AiCode 官方插件 monorepo。每个一级子目录是一个独立插件，插�
 
 - `cpa-gateway`：CPA Gateway
 - `desktop-pet`：Desktop Pet
+- `plugin-guide`：Plugin Dev & Release Guide（插件开发与发布指南，纯技能插件）
 - `remote-ports`：Remote Ports
+
+## 开发与发布指南插件
+
+`plugin-guide` 贡献两个技能，安装后「设置 → 技能」里出现 `jieapi.plugin-guide:plugin-dev` 与 `jieapi.plugin-guide:plugin-release`（插件贡献的技能名统一是「插件 id:技能 id」）：
+
+- `plugin-dev`：从零写插件——能力选型、仓库结构、`plugin.json` 字段、技能/子代理格式、SDK handler、页面槽位、Hook，以及开发者侧载调试的验证顺序与排查。
+- `plugin-release`：打包（包根、进包规则、大小限制）、在自己仓库发 Release（资产名 `{id}_{version}.zip` 的铁律）、给 `AiCode-Plugins-Store` 的 `index.json` 提 PR 上架、升级与回滚。
+
+两个技能都是面向插件作者的通用流程，不依赖任何特定仓库的做法。
+
+它同时是一份最小可用的纯技能插件样例：没有 runtime，也没有 `package.json`，只有一个 `plugin.json` 加 `skills/<id>/SKILL.md`，打包命令与其他插件完全一致。
 
 ## 构建
 
