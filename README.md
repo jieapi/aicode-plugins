@@ -4,6 +4,7 @@ AiCode 官方插件 monorepo。每个一级子目录是一个独立插件，插�
 
 ## 插件目录
 
+- `backup-helper`：Backup Helper（备份扩展示例）
 - `cpa-gateway`：CPA Gateway
 - `desktop-pet`：Desktop Pet
 - `plugin-guide`：Plugin Dev & Release Guide（插件开发与发布指南，纯技能插件）
