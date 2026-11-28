@@ -1,0 +1,102 @@
+{
+  "manifestVersion": 1,
+  "id": "jieapi.magpie-gateway",
+  "name": {
+    "default": "Magpie Gateway",
+    "zh-CN": "Magpie 网关"
+  },
+  "version": "0.1.0",
+  "publisher": "jieapi",
+  "repository": "https://github.com/jieapi/aicode-plugins",
+  "description": {
+    "default": "Runs the magpie gateway (usemagpie.ai) inside the container, registers it as an OpenAI-compatible provider, and opens magpie's own web console for providers, models and routing.",
+    "zh-CN": "在容器内运行 magpie（usemagpie.ai）网关，自动注册为 OpenAI 兼容提供商，并提供 magpie 自带网页控制台，用来添加订阅 / API Key、选择模型与路由。"
+  },
+  "license": "MIT",
+  "engines": {
+    "pluginApi": "^1.0.0"
+  },
+  "runtime": {
+    "type": "javascript",
+    "entry": "dist/main.js",
+    "resident": true
+  },
+  "contributes": {
+    "configPage": "dist/pages/config.html",
+    "providers": [
+      {
+        "id": "magpie",
+        "name": {
+          "default": "Magpie Gateway",
+          "zh-CN": "Magpie 网关"
+        },
+        "description": {
+          "default": "Local magpie gateway on 127.0.0.1:3425: one OpenAI-compatible endpoint over your subscriptions, coding plans and API keys.",
+          "zh-CN": "本机 127.0.0.1:3425 的 magpie 网关，把订阅、编程套餐与 API Key 汇成一个 OpenAI 兼容接口。"
+        },
+        "format": "openai",
+        "baseUrl": "http://127.0.0.1:3425/v1"
+      }
+    ],
+    "hooks": [
+      {
+        "id": "boot",
+        "event": "app.started",
+        "handler": "hooks.boot"
+      }
+    ],
+    "uiEntries": [
+      {
+        "id": "magpie-panel",
+        "title": {
+          "default": "Magpie Gateway",
+          "zh-CN": "Magpie 网关"
+        },
+        "slot": "drawer.footer",
+        "page": "dist/pages/config.html",
+        "icon": "cloud"
+      }
+    ],
+    "tools": [
+      {
+        "id": "status",
+        "title": {
+          "default": "Magpie gateway status",
+          "zh-CN": "Magpie 网关状态"
+        },
+        "description": {
+          "default": "Show whether the magpie gateway is running, its base URL, model count and the web console link.",
+          "zh-CN": "查看 magpie 网关运行状态、接口地址、模型数量与控制台链接。"
+        },
+        "inputSchema": "schemas/status.input.json",
+        "handler": "tools.status"
+      },
+      {
+        "id": "restart",
+        "title": {
+          "default": "Restart Magpie gateway",
+          "zh-CN": "重启 Magpie 网关"
+        },
+        "description": {
+          "default": "Restart the magpie gateway process inside the container.",
+          "zh-CN": "重启容器内的 magpie 网关进程。"
+        },
+        "inputSchema": "schemas/restart.input.json",
+        "handler": "tools.restart"
+      },
+      {
+        "id": "prepare",
+        "title": {
+          "default": "Download magpie CLI",
+          "zh-CN": "下载 magpie CLI"
+        },
+        "description": {
+          "default": "Download the magpie CLI build for this architecture into the plugin data directory (about 100 MB).",
+          "zh-CN": "为本机架构下载 magpie CLI 到插件数据目录（约 100 MB）。"
+        },
+        "inputSchema": "schemas/prepare.input.json",
+        "handler": "tools.prepare"
+      }
+    ]
+  }
+}
