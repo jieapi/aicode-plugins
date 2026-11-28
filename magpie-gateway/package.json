@@ -1,6 +1,6 @@
 {
   "name": "aicode-magpie-gateway",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "AiCode 插件：容器内运行 magpie 网关并注册为 OpenAI 兼容提供商",
   "scripts": {

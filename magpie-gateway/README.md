@@ -2,6 +2,10 @@
 
 在容器内运行 [magpie](https://usemagpie.ai)（`magpie serve --web`），把它注册成 AiCode 的 OpenAI 兼容提供商，并直接打开 magpie 自带的网页控制台管理订阅、API Key、模型与路由。
 
+## 图标
+
+`icons/icon.png`（256×256），取自 magpie 官网图标。
+
 ## 安装（开发者侧载）
 
 1. 本目录位于 `~/.aicode/plugin-dev/jieapi.magpie-gateway/`。

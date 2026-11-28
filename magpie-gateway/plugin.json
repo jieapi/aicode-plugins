@@ -5,7 +5,7 @@
     "default": "Magpie Gateway",
     "zh-CN": "Magpie 网关"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "jieapi",
   "repository": "https://github.com/jieapi/aicode-plugins",
   "description": {
@@ -13,6 +13,7 @@
     "zh-CN": "在容器内运行 magpie（usemagpie.ai）网关，自动注册为 OpenAI 兼容提供商，并提供 magpie 自带网页控制台，用来添加订阅 / API Key、选择模型与路由。"
   },
   "license": "MIT",
+  "icon": "icons/icon.png",
   "engines": {
     "pluginApi": "^1.0.0"
   },
