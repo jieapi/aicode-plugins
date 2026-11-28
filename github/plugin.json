@@ -1,0 +1,33 @@
+{
+  "manifestVersion": 1,
+  "id": "jieapi.github",
+  "name": {
+    "default": "GitHub",
+    "zh-CN": "GitHub"
+  },
+  "version": "0.1.0",
+  "publisher": "jieapi",
+  "repository": "https://github.com/jieapi/aicode-plugins",
+  "description": {
+    "default": "Browse and act on pull requests, issues and Actions runs of the current workspace repository with the gh CLI.",
+    "zh-CN": "在当前工作区仓库上查看与处理 Pull request、Issue 与 Actions 运行，数据由容器内 gh CLI 提供。"
+  },
+  "license": "MIT",
+  "engines": {
+    "pluginApi": "^1.0.0"
+  },
+  "contributes": {
+    "uiEntries": [
+      {
+        "id": "github",
+        "title": {
+          "default": "GitHub",
+          "zh-CN": "GitHub"
+        },
+        "slot": "chat.header.menu",
+        "page": "dist/pages/github.html",
+        "icon": "github"
+      }
+    ]
+  }
+}
