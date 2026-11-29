@@ -1,0 +1,37 @@
+{
+  "type": "object",
+  "properties": {
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "description": "1 到 3 条已保存的回复。",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "模型回复原文，包含整数序列。"
+          },
+          "expected_count": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "该回复要求的整数个数。"
+          }
+        },
+        "required": ["text", "expected_count"],
+        "additionalProperties": false
+      }
+    },
+    "strict": {
+      "type": "boolean",
+      "description": "严格模式：要求 3 条完整有效回复。"
+    },
+    "refresh": {
+      "type": "boolean",
+      "description": "分析前重新下载最新参考库。"
+    }
+  },
+  "required": ["outputs"],
+  "additionalProperties": false
+}

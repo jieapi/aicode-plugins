@@ -1,0 +1,8 @@
+This plugin bundles code from lmfpd-sdk 0.2.0 and the lm-detector project.
+
+- lmfpd-sdk: MIT, https://github.com/Ikaleio/lm-detector (sdk/ts)
+- lm-detector shared scoring core and reference data: MIT, https://github.com/Ikaleio/lm-detector
+- lmfpd-sdk bundles fzstd (MIT), https://github.com/101arrowz/fzstd
+
+The reference bank and detector are downloaded at runtime from https://lm.ikale.io/data/.
+Detection results are a closed-set ranking within that bank, not identity confirmation.

@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "providerId": {
+      "type": "string",
+      "description": "供应商 ID。省略时返回全部供应商。"
+    }
+  },
+  "additionalProperties": false
+}

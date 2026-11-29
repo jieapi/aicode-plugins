@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模型指纹检测</title>
+<link rel="stylesheet" href="/__aicode/theme.css">
+<link rel="stylesheet" href="/__aicode/ui.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--aicode-font-sans, system-ui, -apple-system, "Segoe UI", sans-serif);
+    font-size: calc(14px * var(--aicode-font-scale, 1));
+    line-height: 1.5;
+    color: var(--aicode-on-surface, inherit);
+    background: var(--aicode-page-bg, transparent);
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap {
+    display: flex; flex-direction: column; gap: 8px;
+    width: 100%; max-width: 860px; margin: 0 auto;
+    padding: 4px 16px 28px;
+  }
+  .sub {
+    color: var(--aicode-on-surface-variant, rgba(127,127,127,.8));
+    font-size: calc(12px * var(--aicode-font-scale, 1));
+  }
+  .aicode-icon-button:disabled { opacity: .4; }
+  .card {
+    background: var(--aicode-card-surface, rgba(127,127,127,.06));
+    border: none;
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 12px; }
+  label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+  label.field > span { opacity: .7; }
+  select, input[type=text], input[type=number] {
+    width: 100%; min-height: 36px; padding: 4px 8px; border-radius: 8px;
+    border: 1px solid var(--aicode-text-field-border, rgba(127,127,127,.4));
+    background: var(--aicode-text-field-bg, rgba(127,127,127,.08));
+    color: inherit; font: inherit;
+  }
+  select:focus, input:focus { outline: 2px solid var(--aicode-primary, #4f7cff); outline-offset: 1px; }
+  .check { display: flex; align-items: center; gap: 6px; font-size: calc(13px * var(--aicode-font-scale, 1)); min-height: 36px; }
+  .actions { display: flex; align-items: center; gap: 10px; margin: 4px 0 8px; flex-wrap: wrap; }
+  .hint { font-size: calc(12px * var(--aicode-font-scale, 1)); color: var(--aicode-on-surface-variant, rgba(127,127,127,.8)); }
+  .samples { display: flex; flex-direction: column; gap: 8px; }
+  .sample { display: grid; grid-template-columns: 64px 1fr auto; gap: 8px; align-items: center; font-size: 12px; }
+  .sample .state { opacity: .8; }
+  .bar { height: 6px; border-radius: 4px; background: var(--aicode-surface-variant, rgba(127,127,127,.22)); overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--aicode-primary, #4f7cff); transition: width .2s; }
+  .error {
+    border: 1px solid var(--aicode-error, #ff5a5a);
+    background: rgba(255,90,90,.08);
+    background: color-mix(in srgb, var(--aicode-error, #ff5a5a) 10%, transparent);
+    color: var(--aicode-error, #ff6b6b);
+    border-radius: 12px; padding: 10px 12px; font-size: calc(13px * var(--aicode-font-scale, 1)); white-space: pre-wrap;
+  }
+  .top { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+  .top .name { font-size: 22px; font-weight: 700; }
+  .top .prob { font-size: 15px; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px; }
+  th, td { text-align: left; padding: 6px 6px; border-bottom: 1px solid rgba(127,127,127,.18); white-space: nowrap; }
+  th { opacity: .6; font-weight: 500; }
+  td.num, th.num { text-align: right; }
+  td .bar { min-width: 70px; }
+  .evidence { font-size: 12px; opacity: .75; margin-top: 8px; }
+  .disclaimer { font-size: 11px; opacity: .55; margin-top: 20px; }
+  .rowline { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body class="aicode-page">
+<header class="aicode-page-header">
+  <button id="back" class="aicode-icon-button" type="button" aria-label="返回">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  </button>
+  <h1 class="aicode-page-title">模型指纹检测</h1>
+  <button id="refreshRef" class="aicode-icon-button" type="button" aria-label="刷新参考库">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+      <polyline points="21 3 21 9 15 9"></polyline>
+    </svg>
+  </button>
+</header>
+<div class="wrap">
+  <p class="sub" style="margin:4px 0 8px">用 AiCode 已配置的供应商采样整数 · <span id="refStatus">参考库：加载中…</span></p>
+
+  <div class="card grid">
+    <label class="field"><span>供应商</span><select id="provider"></select></label>
+    <label class="field"><span>模型</span><select id="model"></select></label>
+    <label class="field"><span>样本数</span>
+      <select id="count">
+        <option value="3" selected>3（可算置信度）</option>
+        <option value="2">2（仅部分排名）</option>
+        <option value="1">1（仅部分排名）</option>
+      </select>
+    </label>
+    <label class="field"><span>推理强度（可选）</span><input id="effort" type="text" placeholder="low / medium / high"></label>
+    <label class="field"><span>单条输出上限</span><input id="maxTokens" type="number" min="256" max="8192" step="256" value="4096"></label>
+    <label class="check"><input id="strict" type="checkbox">严格模式（需 3 条完整回复）</label>
+  </div>
+
+  <div class="actions">
+    <button id="run" class="aicode-button aicode-button-primary" type="button" disabled>开始检测</button>
+    <button id="cancel" class="aicode-button" type="button" hidden>取消</button>
+    <span class="hint" id="hint">参考库就绪后可开始</span>
+  </div>
+
+  <div class="card" id="samplesCard" hidden>
+    <div class="samples" id="samples"></div>
+  </div>
+
+  <div class="card" id="resultCard" hidden>
+    <div class="top">
+      <div>
+        <div class="sub">第一候选</div>
+        <div class="name" id="topName">—</div>
+      </div>
+      <div>
+        <div class="sub">闭集概率</div>
+        <div class="prob" id="topProb">—</div>
+      </div>
+      <div>
+        <div class="sub">家族</div>
+        <div id="topFamily">—</div>
+      </div>
+      <div>
+        <div class="sub">判定</div>
+        <div id="topDecision">—</div>
+      </div>
+    </div>
+    <div class="evidence" id="evidence"></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>#</th><th>模型</th><th>家族</th><th class="num">排名分</th><th class="num">概率</th><th style="width:32%"></th></tr></thead>
+        <tbody id="candidates"></tbody>
+      </table>
+    </div>
+    <div class="rowline" style="margin-top:10px">
+      <button id="copy" class="aicode-button aicode-button-compact" type="button">复制结果 JSON</button>
+      <span class="hint" id="resultMeta"></span>
+    </div>
+  </div>
+
+  <div class="error" id="error" hidden></div>
+
+  <p class="disclaimer">
+    结果是参考库内的闭集统计排序，可能出错，不能证明或否定 API 或模型的真伪。检测会真实调用所选供应商并计费（通常 3 个请求）。参考库随插件运行时自动更新。
+  </p>
+</div>
+
+<script src="/__aicode/aicode.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const providerSel = $('provider');
+  const modelSel = $('model');
+  const countSel = $('count');
+  const strictBox = $('strict');
+  const effortInput = $('effort');
+  const maxTokensInput = $('maxTokens');
+  const runBtn = $('run');
+  const cancelBtn = $('cancel');
+  const refreshRefBtn = $('refreshRef');
+  const refStatus = $('refStatus');
+  const hint = $('hint');
+  const samplesCard = $('samplesCard');
+  const samplesBox = $('samples');
+  const resultCard = $('resultCard');
+  const errorBox = $('error');
+
+  const state = {
+    running: false,
+    cancelled: false,
+    referenceReady: false,
+    handleId: null,
+    streamIds: [],
+    providers: [],
+    models: [],
+    lastResult: null
+  };
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  function showError(message) {
+    errorBox.hidden = !message;
+    errorBox.textContent = message || '';
+  }
+
+  function toast(message) {
+    try { aicode.toast(message); } catch (_) { /* older host */ }
+  }
+
+  function formatDate(iso) {
+    if (!iso) return '未知';
+    const date = new Date(iso);
+    if (isNaN(date.getTime())) return iso;
+    return date.toLocaleString();
+  }
+
+  function formatProbability(value) {
+    if (typeof value !== 'number') return '—';
+    if (value >= 0.001) return (value * 100).toFixed(1) + '%';
+    return value.toExponential(2);
+  }
+
+  function integerCount(text) {
+    const matches = String(text || '').match(/\d+/g);
+    return matches ? matches.length : 0;
+  }
+
+  function setReference(text, ready) {
+    refStatus.textContent = '参考库：' + text;
+    state.referenceReady = ready;
+    runBtn.disabled = !ready || state.running;
+    hint.textContent = ready ? '就绪：采样后本地评分' : '参考库未就绪';
+  }
+
+  async function loadReference(refresh) {
+    refreshRefBtn.disabled = true;
+    setReference('加载中…', false);
+    try {
+      const result = await aicode.invoke('tools.reference', { refresh: refresh === true });
+      setReference(formatDate(result && result.builtAt), true);
+    } catch (error) {
+      setReference('加载失败', false);
+      showError('参考库加载失败：' + (error && error.message ? error.message : error) + '\n可点右上角「刷新」重试。');
+    } finally {
+      refreshRefBtn.disabled = false;
+    }
+  }
+
+  async function loadProviders() {
+    providerSel.innerHTML = '<option>加载中…</option>';
+    modelSel.innerHTML = '';
+    try {
+      const result = await aicode.model.listProviders();
+      const providers = result && result.providers ? result.providers : [];
+      const usable = providers.filter((p) => p && p.enabled !== false && p.hasKey !== false);
+      state.providers = usable;
+      if (!usable.length) {
+        providerSel.innerHTML = '<option value="">没有可用供应商</option>';
+        showError('AiCode 中没有可用（已启用且有 Key）的供应商。');
+        return;
+      }
+      providerSel.innerHTML = usable.map((p) =>
+        '<option value="' + esc(p.id) + '">' + esc(p.name || p.id) +
+        (p.isPlugin ? '（插件）' : '') + '</option>'
+      ).join('');
+      const preferred = usable.find((p) => p.isDefault) || usable[0];
+      providerSel.value = preferred.id;
+      await loadModels();
+    } catch (error) {
+      providerSel.innerHTML = '<option value="">加载失败</option>';
+      showError('读取供应商失败：' + (error && error.message ? error.message : error));
+    }
+  }
+
+  async function loadModels() {
+    const providerId = providerSel.value;
+    modelSel.innerHTML = '<option>加载中…</option>';
+    if (!providerId) { modelSel.innerHTML = ''; return; }
+    try {
+      const result = await aicode.model.listModels(providerId);
+      // 句柄只接受聊天模型；嵌入等其它类型会直接返回 MODEL_UNSUPPORTED。
+      const models = (result && result.models ? result.models : [])
+        .filter((m) => !m.modelType || m.modelType === 'chat');
+      state.models = models;
+      if (!models.length) {
+        modelSel.innerHTML = '<option value="">该供应商没有可用的聊天模型</option>';
+        syncReasoning();
+        return;
+      }
+      modelSel.innerHTML = models.map((m) =>
+        '<option value="' + esc(m.id) + '">' + esc(m.id) + '</option>'
+      ).join('');
+      const provider = state.providers.find((p) => p.id === providerId);
+      const preferredId = provider && (provider.selectedModel || provider.defaultModel);
+      if (preferredId && models.some((m) => m.id === preferredId)) modelSel.value = preferredId;
+      if (result && result.truncated) hint.textContent = '模型较多，列表已截断';
+      syncReasoning();
+    } catch (error) {
+      modelSel.innerHTML = '<option value="">加载失败</option>';
+      showError('读取模型失败：' + (error && error.message ? error.message : error));
+    }
+  }
+
+  function syncReasoning() {
+    const model = state.models.find((m) => m.id === modelSel.value);
+    const supported = !model || model.supportsReasoning !== false;
+    effortInput.disabled = !supported;
+    if (!supported) {
+      effortInput.value = '';
+      effortInput.placeholder = '该模型不支持推理强度';
+      return;
+    }
+    const levels = model && Array.isArray(model.reasoningLevels) && model.reasoningLevels.length
+      ? model.reasoningLevels.join(' / ')
+      : 'low / medium / high';
+    effortInput.placeholder = levels;
+  }
+
+  function renderSamples(challenges) {
+    samplesCard.hidden = false;
+    samplesBox.innerHTML = challenges.map((challenge, index) => (
+      '<div class="sample" data-index="' + index + '">' +
+        '<span class="state">等待</span>' +
+        '<div class="bar"><i></i></div>' +
+        '<span class="count">0 / ' + esc(challenge.expected_count) + '</span>' +
+      '</div>'
+    )).join('');
+  }
+
+  function updateSample(index, stateText, count, expected) {
+    const row = samplesBox.querySelector('[data-index="' + index + '"]');
+    if (!row) return;
+    row.querySelector('.state').textContent = stateText;
+    row.querySelector('.count').textContent = count + ' / ' + expected;
+    const ratio = expected ? Math.min(1, count / expected) : 0;
+    row.querySelector('.bar > i').style.width = (ratio * 100).toFixed(1) + '%';
+  }
+
+  async function sampleOne(handleId, challenge, index) {
+    updateSample(index, '采样中', 0, challenge.expected_count);
+    const params = { maxOutputTokens: Math.min(8192, Math.max(256, Number(maxTokensInput.value) || 4096)) };
+    if (effortInput.value.trim()) params.reasoningEffort = effortInput.value.trim();
+
+    let text = '';
+    let streamId = '';
+    try {
+      const started = await aicode.model.start({
+        handleId: handleId,
+        messages: [{ role: 'user', content: challenge.prompt }],
+        params: params
+      });
+      streamId = started.streamId;
+      state.streamIds.push(streamId);
+
+      const deadline = Date.now() + 75000;
+      let cursor;
+      for (;;) {
+        if (state.cancelled) {
+          if (streamId) await aicode.model.cancel(streamId).catch(() => {});
+          throw new Error('已取消');
+        }
+        if (Date.now() > deadline) {
+          if (streamId) await aicode.model.cancel(streamId).catch(() => {});
+          throw new Error('采样超时');
+        }
+        const read = await aicode.model.read({ streamId: streamId, cursor: cursor, waitMs: 12000 });
+        for (const event of read.events || []) {
+          if (event && event.type === 'text' && typeof event.text === 'string') text += event.text;
+        }
+        cursor = read.cursor;
+        updateSample(index, '采样中', integerCount(text), challenge.expected_count);
+        if (!read.done) continue;
+        if (read.status !== 'success') {
+          throw new Error((read.error && read.error.message) || '采样失败（' + (read.status || 'unknown') + '）');
+        }
+        const finalText = read.final && typeof read.final.content === 'string' && read.final.content
+          ? read.final.content : text;
+        updateSample(index, '完成', integerCount(finalText), challenge.expected_count);
+        return { text: finalText, expected_count: challenge.expected_count, error: null };
+      }
+    } catch (error) {
+      const message = error && error.message ? error.message : String(error);
+      updateSample(index, message === '已取消' ? '已取消' : '失败', integerCount(text), challenge.expected_count);
+      return { text: '', expected_count: challenge.expected_count, error: message };
+    }
+  }
+
+  function renderResult(result) {
+    state.lastResult = result;
+    resultCard.hidden = false;
+    $('topName').textContent = result.predictionName || result.prediction || '未识别';
+    $('topProb').textContent = formatProbability(result.probability);
+    $('topFamily').textContent = result.family || '—';
+    $('topDecision').textContent = result.decisionText || result.decision || '—';
+    const evidence = result.evidence || {};
+    const reasons = {
+      'reference-calibrated-ranking': '置信度是参考库内的闭集相对概率，不包含库外模型。',
+      'uncalibrated-ranking': '校准参数与当前检测器不匹配，置信度不可用；候选顺序由排名分数决定。',
+      'sequence-shape': '相邻数字的变化方式与参考库中的语言模型回答不同，常见于程序生成、排序或打乱顺序的数字。',
+      'partial-sample-ranking': '有效样本不足 3 条，只有部分排名，没有置信度。',
+      'complete-three-answers': '需要 3 条完整有效的回答才能评分。'
+    };
+    $('evidence').textContent = evidence.reason
+      ? '说明：' + (reasons[evidence.method] || evidence.reason)
+      : '';
+
+    const candidates = result.candidates || [];
+    const maxScore = candidates.reduce((max, c) => Math.max(max, Math.abs(c.score || 0)), 0) || 1;
+    $('candidates').innerHTML = candidates.map((c, index) => {
+      const prob = typeof c.probability === 'number' ? c.probability : null;
+      const width = prob != null ? prob * 100 : (Math.abs(c.score || 0) / maxScore) * 100;
+      return '<tr>' +
+        '<td>' + (index + 1) + '</td>' +
+        '<td>' + esc(c.display_name || c.model) + '</td>' +
+        '<td>' + esc(c.family || '—') + '</td>' +
+        '<td class="num">' + (typeof c.score === 'number' ? c.score.toFixed(4) : '—') + '</td>' +
+        '<td class="num">' + formatProbability(prob) + '</td>' +
+        '<td><div class="bar"><i style="width:' + Math.max(0, Math.min(100, width)).toFixed(1) + '%"></i></div></td>' +
+      '</tr>';
+    }).join('');
+
+    const used = result.usedOutputs != null ? result.usedOutputs : '?';
+    const total = Array.isArray(result.diagnostics) ? result.diagnostics.length : 3;
+    $('resultMeta').textContent = '有效样本 ' + used + '/' + total + ' · 参考库 ' + formatDate(result.builtAt);
+  }
+
+  async function run() {
+    if (state.running) return;
+    const providerId = providerSel.value;
+    const model = modelSel.value;
+    if (!providerId || !model) { toast('请选择供应商和模型'); return; }
+    if (strictBox.checked && Number(countSel.value) !== 3) {
+      countSel.value = '3';
+      toast('严格模式已把样本数改为 3');
+    }
+
+    state.running = true;
+    state.cancelled = false;
+    state.streamIds = [];
+    runBtn.disabled = true;
+    cancelBtn.hidden = false;
+    refreshRefBtn.disabled = true;
+    showError('');
+    resultCard.hidden = true;
+    hint.textContent = '采样中…';
+
+    try {
+      const challengeResult = await aicode.invoke('tools.challenges', { count: Number(countSel.value) });
+      const challenges = challengeResult.challenges;
+      renderSamples(challenges);
+
+      const created = await aicode.model.create({ providerId: providerId, model: model });
+      state.handleId = created.handle.id;
+
+      const outputs = await Promise.all(
+        challenges.map((challenge, index) => sampleOne(state.handleId, challenge, index))
+      );
+
+      await aicode.model.close(state.handleId).catch(() => {});
+      state.handleId = null;
+
+      if (state.cancelled) {
+        hint.textContent = '已取消';
+        return;
+      }
+
+      hint.textContent = '评分中…';
+      const analysis = await aicode.invoke('tools.analyze', {
+        outputs: outputs.map((o) => ({ text: o.text, expected_count: o.expected_count })),
+        strict: strictBox.checked === true
+      });
+      renderResult(analysis);
+      const failed = outputs.filter((o) => o.error);
+      hint.textContent = failed.length
+        ? '完成，' + failed.length + ' 条采样失败，排名可能不完整'
+        : '完成';
+    } catch (error) {
+      showError('检测失败：' + (error && error.message ? error.message : error));
+      hint.textContent = '失败';
+    } finally {
+      state.running = false;
+      runBtn.disabled = !state.referenceReady;
+      cancelBtn.hidden = true;
+      refreshRefBtn.disabled = false;
+    }
+  }
+
+  async function cancel() {
+    if (!state.running) return;
+    state.cancelled = true;
+    hint.textContent = '正在取消…';
+    for (const streamId of state.streamIds.slice()) {
+      await aicode.model.cancel(streamId).catch(() => {});
+    }
+  }
+
+  $('back').addEventListener('click', () => { try { aicode.ui.close(); } catch (_) { history.back(); } });
+  providerSel.addEventListener('change', loadModels);
+  modelSel.addEventListener('change', syncReasoning);
+  refreshRefBtn.addEventListener('click', () => loadReference(true));
+  runBtn.addEventListener('click', run);
+  cancelBtn.addEventListener('click', cancel);
+  $('copy').addEventListener('click', async () => {
+    if (!state.lastResult) return;
+    try {
+      await aicode.clipboard.write(JSON.stringify(state.lastResult, null, 2));
+      toast('已复制结果 JSON');
+    } catch (error) {
+      toast('复制失败');
+    }
+  });
+
+  try { aicode.ui.onBack(() => false); } catch (_) { /* ignore */ }
+
+  loadProviders();
+  loadReference(false);
+})();
+</script>
+</body>
+</html>

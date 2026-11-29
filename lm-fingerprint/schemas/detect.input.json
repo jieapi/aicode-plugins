@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "properties": {
+    "providerId": {
+      "type": "string",
+      "description": "AiCode 中的供应商 ID，可从 targets 工具获取。"
+    },
+    "model": {
+      "type": "string",
+      "description": "要检测的模型 ID。"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3,
+      "description": "本轮采样数，默认 3。少于 3 条只能得到无置信度的部分排名。"
+    },
+    "strict": {
+      "type": "boolean",
+      "description": "严格模式：要求 3 条完整有效回复，否则不评分。必须配合 count=3。"
+    },
+    "refresh": {
+      "type": "boolean",
+      "description": "检测前删除本地参考库缓存并重新下载最新数据。"
+    },
+    "effort": {
+      "type": "string",
+      "description": "可选的推理强度（low/medium/high 等），透传给供应商。"
+    },
+    "maxOutputTokens": {
+      "type": "integer",
+      "minimum": 256,
+      "maximum": 8192,
+      "description": "单条采样的输出上限，默认 4096。"
+    }
+  },
+  "required": ["providerId", "model"],
+  "additionalProperties": false
+}

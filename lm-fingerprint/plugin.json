@@ -1,0 +1,86 @@
+{
+  "manifestVersion": 1,
+  "id": "jieapi.lm-fingerprint",
+  "name": {
+    "default": "LLM Fingerprint Detector",
+    "zh-CN": "模型指纹检测"
+  },
+  "version": "0.2.5",
+  "publisher": "jieapi",
+  "repository": "https://github.com/jieapi/aicode-plugins",
+  "description": {
+    "default": "Detect the language model behind an API by sampling first-instinct integers through your configured AiCode providers, then scoring them locally with the lmfpd reference bank.",
+    "zh-CN": "让已配置的模型随手写几百个整数，再用 lmfpd 参考库在本地识别 API 背后的大语言模型。"
+  },
+  "license": "MIT",
+  "engines": {
+    "pluginApi": "^1.0.0"
+  },
+  "runtime": {
+    "type": "javascript",
+    "entry": "dist/main.js"
+  },
+  "contributes": {
+    "modelAccess": {
+      "purpose": "调用使用者已配置的模型生成整数样本，用于模型指纹检测"
+    },
+    "tools": [
+      {
+        "id": "targets",
+        "title": {
+          "default": "List detection targets",
+          "zh-CN": "列出可检测的供应商与模型"
+        },
+        "description": {
+          "default": "List AiCode providers, or models of one provider, so the caller can choose what to fingerprint.",
+          "zh-CN": "列出 AiCode 已配置的供应商；给出 providerId 时列出该供应商的模型。"
+        },
+        "inputSchema": "schemas/targets.input.json",
+        "handler": "tools.targets"
+      },
+      {
+        "id": "detect",
+        "title": {
+          "default": "Fingerprint a model",
+          "zh-CN": "检测模型指纹"
+        },
+        "description": {
+          "default": "Sample the given provider/model with the lmfpd integer challenge and rank it against the reference bank.",
+          "zh-CN": "通过整数挑战采样指定供应商/模型，并与参考库比对给出候选排名。"
+        },
+        "inputSchema": "schemas/detect.input.json",
+        "handler": "tools.detect"
+      },
+      {
+        "id": "analyze",
+        "title": {
+          "default": "Analyze saved replies",
+          "zh-CN": "分析已保存的回复"
+        },
+        "description": {
+          "default": "Score one to three saved integer replies offline, without sending any API request.",
+          "zh-CN": "离线评分 1 到 3 段已保存的整数回复，不发送任何 API 请求。"
+        },
+        "inputSchema": "schemas/analyze.input.json",
+        "handler": "tools.analyze"
+      }
+    ],
+    "skills": [
+      {
+        "id": "lm-detect",
+        "file": "skills/lm-detect/SKILL.md"
+      }
+    ],
+    "uiEntries": [
+      {
+        "id": "detector",
+        "slot": "chat.header.menu",
+        "title": {
+          "default": "Model Fingerprint",
+          "zh-CN": "模型指纹检测"
+        },
+        "page": "dist/pages/detect.html"
+      }
+    ]
+  }
+}
