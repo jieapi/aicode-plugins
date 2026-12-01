@@ -1,0 +1,103 @@
+{
+  "manifestVersion": 1,
+  "id": "jieapi.newapi-gateway",
+  "name": {
+    "default": "New API Gateway",
+    "zh-CN": "New API 网关"
+  },
+  "version": "0.1.0",
+  "publisher": "jieapi",
+  "repository": "https://github.com/jieapi/aicode-plugins",
+  "description": {
+    "default": "Runs New API (QuantumNous/new-api) inside the container, registers it as an OpenAI-compatible provider, and opens New API's own web console for channels and tokens.",
+    "zh-CN": "在容器内运行 New API（QuantumNous/new-api），自动注册为 OpenAI 兼容提供商，并提供 New API 自带网页控制台，用来配置渠道与创建令牌。"
+  },
+  "license": "MIT",
+  "icon": "icons/icon.png",
+  "engines": {
+    "pluginApi": "^1.0.0"
+  },
+  "runtime": {
+    "type": "javascript",
+    "entry": "dist/main.js",
+    "resident": true
+  },
+  "contributes": {
+    "configPage": "dist/pages/config.html",
+    "providers": [
+      {
+        "id": "newapi",
+        "name": {
+          "default": "New API Gateway",
+          "zh-CN": "New API 网关"
+        },
+        "description": {
+          "default": "Local New API on 127.0.0.1:3123: one OpenAI-compatible endpoint over your configured channels.",
+          "zh-CN": "本机 127.0.0.1:3123 的 New API 网关，把已配置的渠道汇成一个 OpenAI 兼容接口。"
+        },
+        "format": "openai",
+        "baseUrl": "http://127.0.0.1:3123/v1"
+      }
+    ],
+    "hooks": [
+      {
+        "id": "boot",
+        "event": "app.started",
+        "handler": "hooks.boot"
+      }
+    ],
+    "uiEntries": [
+      {
+        "id": "newapi-panel",
+        "title": {
+          "default": "New API Gateway",
+          "zh-CN": "New API 网关"
+        },
+        "slot": "drawer.footer",
+        "page": "dist/pages/config.html",
+        "icon": "cloud"
+      }
+    ],
+    "tools": [
+      {
+        "id": "status",
+        "title": {
+          "default": "New API gateway status",
+          "zh-CN": "New API 网关状态"
+        },
+        "description": {
+          "default": "Show whether the New API gateway is running, its base URL, model count and the console link.",
+          "zh-CN": "查看 New API 网关运行状态、接口地址、模型数量与控制台链接。"
+        },
+        "inputSchema": "schemas/status.input.json",
+        "handler": "tools.status"
+      },
+      {
+        "id": "restart",
+        "title": {
+          "default": "Restart New API gateway",
+          "zh-CN": "重启 New API 网关"
+        },
+        "description": {
+          "default": "Restart the New API process inside the container.",
+          "zh-CN": "重启容器内的 New API 进程。"
+        },
+        "inputSchema": "schemas/restart.input.json",
+        "handler": "tools.restart"
+      },
+      {
+        "id": "prepare",
+        "title": {
+          "default": "Download New API binary",
+          "zh-CN": "下载 New API 二进制"
+        },
+        "description": {
+          "default": "Download the New API build for this architecture into the plugin data directory (about 140 MB).",
+          "zh-CN": "为本机架构下载 New API 到插件数据目录（约 140 MB）。"
+        },
+        "inputSchema": "schemas/prepare.input.json",
+        "handler": "tools.prepare"
+      }
+    ]
+  }
+}

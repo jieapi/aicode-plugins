@@ -10,6 +10,7 @@ AiCode 官方插件 monorepo。每个一级子目录是一个独立插件，插�
 - `github`：GitHub（PR / Issue / Actions 面板，基于容器内 gh CLI）
 - `lm-fingerprint`：LLM Fingerprint Detector（模型指纹检测，用已配置供应商采样整数，本地比对 lmfpd 参考库）
 - `magpie-gateway`：Magpie Gateway（在容器内运行 magpie 网关）
+- `newapi-gateway`：New API Gateway（在容器内运行 New API 网关）
 - `plugin-guide`：Plugin Dev & Release Guide（插件开发与发布指南，纯技能插件）
 - `remote-ports`：Remote Ports
 
