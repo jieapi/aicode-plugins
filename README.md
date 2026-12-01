@@ -2,6 +2,8 @@
 
 AiCode 官方插件 monorepo。每个一级子目录是一个独立插件，插件仍按自己的 `id` 和版本单独打包、发布与安装。
 
+**本仓库不接受外部代码提交或 Pull Request（PR）。**
+
 ## 插件目录
 
 - `backup-helper`：Backup Helper（备份扩展示例）
