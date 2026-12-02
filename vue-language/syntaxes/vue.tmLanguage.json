@@ -1,0 +1,98 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Vue",
+  "scopeName": "text.html.vue",
+  "fileTypes": ["vue"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#template" },
+    { "include": "#script-ts" },
+    { "include": "#script-js" },
+    { "include": "#style" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.html.vue",
+          "begin": "<!--",
+          "end": "-->",
+          "captures": {
+            "0": { "name": "punctuation.definition.comment.vue" }
+          }
+        }
+      ]
+    },
+    "template": {
+      "begin": "(<template)(?=[\\s>])([^>]*)(>)",
+      "beginCaptures": {
+        "1": { "name": "entity.name.tag.template.vue" },
+        "2": { "name": "meta.tag.template.attributes.vue" },
+        "3": { "name": "punctuation.definition.tag.end.vue" }
+      },
+      "end": "(</template\\s*>)",
+      "endCaptures": {
+        "1": { "name": "entity.name.tag.template.vue" }
+      },
+      "patterns": [
+        { "include": "#vue-directives" },
+        { "include": "text.html.basic" }
+      ]
+    },
+    "script-ts": {
+      "begin": "(<script)(?=[\\s>])(?=[^>]*\\blang\\s*=\\s*['\"]?ts['\"]?)([^>]*)(>)",
+      "beginCaptures": {
+        "1": { "name": "entity.name.tag.script.vue" },
+        "2": { "name": "meta.tag.script.attributes.vue" },
+        "3": { "name": "punctuation.definition.tag.end.vue" }
+      },
+      "end": "(</script\\s*>)",
+      "endCaptures": {
+        "1": { "name": "entity.name.tag.script.vue" }
+      },
+      "patterns": [{ "include": "source.ts" }]
+    },
+    "script-js": {
+      "begin": "(<script)(?=[\\s>])([^>]*)(>)",
+      "beginCaptures": {
+        "1": { "name": "entity.name.tag.script.vue" },
+        "2": { "name": "meta.tag.script.attributes.vue" },
+        "3": { "name": "punctuation.definition.tag.end.vue" }
+      },
+      "end": "(</script\\s*>)",
+      "endCaptures": {
+        "1": { "name": "entity.name.tag.script.vue" }
+      },
+      "patterns": [{ "include": "source.js" }]
+    },
+    "style": {
+      "begin": "(<style)(?=[\\s>])([^>]*)(>)",
+      "beginCaptures": {
+        "1": { "name": "entity.name.tag.style.vue" },
+        "2": { "name": "meta.tag.style.attributes.vue" },
+        "3": { "name": "punctuation.definition.tag.end.vue" }
+      },
+      "end": "(</style\\s*>)",
+      "endCaptures": {
+        "1": { "name": "entity.name.tag.style.vue" }
+      },
+      "patterns": [{ "include": "source.css" }]
+    },
+    "vue-directives": {
+      "patterns": [
+        {
+          "name": "entity.other.attribute-name.directive.vue",
+          "match": "(?<=\\s)(v-[a-zA-Z0-9-]+|:[a-zA-Z0-9-]+|@[a-zA-Z0-9-]+)(?=\\s|=|>|/)"
+        },
+        {
+          "name": "punctuation.definition.interpolation.begin.vue",
+          "match": "\\{\\{"
+        },
+        {
+          "name": "punctuation.definition.interpolation.end.vue",
+          "match": "\\}\\}"
+        }
+      ]
+    }
+  }
+}

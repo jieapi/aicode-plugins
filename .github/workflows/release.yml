@@ -103,12 +103,26 @@ jobs:
           path: .artifacts/${{ steps.plugin.outputs.id }}_${{ steps.plugin.outputs.version }}.zip
           if-no-files-found: error
 
+      - name: Prepare release notes
+        env:
+          PLUGIN_DIR: ${{ steps.plugin.outputs.dir }}
+          PLUGIN_ID: ${{ steps.plugin.outputs.id }}
+          PLUGIN_VERSION: ${{ steps.plugin.outputs.version }}
+        run: |
+          notes="$PLUGIN_DIR/RELEASE_NOTES.md"
+          if [[ -f "$notes" ]]; then
+            cp "$notes" .release-notes.md
+          else
+            printf 'Release %s %s\n' "$PLUGIN_ID" "$PLUGIN_VERSION" > .release-notes.md
+          fi
+
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ steps.plugin.outputs.id }} ${{ steps.plugin.outputs.version }}
+          body_path: .release-notes.md
           files: .artifacts/${{ steps.plugin.outputs.id }}_${{ steps.plugin.outputs.version }}.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

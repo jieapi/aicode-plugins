@@ -16,6 +16,7 @@ AiCode 官方插件 monorepo。每个一级子目录是一个独立插件，插�
 - `newapi-gateway`：New API Gateway（在容器内运行 New API 网关）
 - `plugin-guide`：Plugin Dev & Release Guide（插件开发与发布指南，纯技能插件）
 - `remote-ports`：Remote Ports
+- `vue-language`：Vue Language（Vue 单文件组件语法高亮，纯声明式语言包）
 
 ## 开发与发布指南插件
 
@@ -72,6 +73,8 @@ npm run package -- jieapi.cpa-gateway
 
 每个插件独立发布。发布版本前，先修改对应插件的 `plugin.json`，令 `version` 使用不带 `v` 前缀的 SemVer，例如 `1.0.1`。
 
+发布前在插件目录写 `RELEASE_NOTES.md`，工作流会把它作为 GitHub Release 正文；App 的插件更新日志直接展示这段 Markdown。没有该文件时回退为 `Release {id} {version}`。
+
 本地发布前检查：
 
 ```bash
@@ -106,7 +109,7 @@ git push origin plugin/remote-ports/1.0.1
 1. 从 tag 解析插件目录和版本，并校验 tag 版本与 `plugin.json` 一致；
 2. 执行该插件的 `npm ci`、类型检查和构建；
 3. 生成 `.artifacts/{id}_{version}.zip`；
-4. 创建同名 GitHub Release 并上传 ZIP 资产。
+4. 创建同名 GitHub Release，正文取自插件目录的 `RELEASE_NOTES.md`，并上传 ZIP 资产。
 
 GitHub Actions 也支持手动运行 `Release plugin` 工作流。输入插件目录名或插件 ID 后，工作流会执行检查、构建和打包，并上传 Actions artifact；手动运行不会自动创建 GitHub Release，正式发布应使用上述 tag 流程。
 

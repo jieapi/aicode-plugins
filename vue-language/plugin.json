@@ -1,0 +1,36 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jieapi/AiCode/main/plugins/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "id": "jieapi.vue-language",
+  "name": {
+    "default": "Vue Language",
+    "zh-CN": "Vue 高亮",
+    "en": "Vue Language"
+  },
+  "version": "1.0.0",
+  "publisher": "jieapi",
+  "repository": "https://github.com/jieapi/aicode-plugins",
+  "description": {
+    "default": "Adds Vue single-file component syntax highlighting: template HTML, script (JS/TS), style (CSS), Vue directives and interpolations.",
+    "zh-CN": "为 Vue 单文件组件提供语法高亮：template HTML、script（JS/TS）、style（CSS），以及 Vue 指令与插值。"
+  },
+  "license": "MIT",
+  "icon": "icons/icon.png",
+  "engines": {
+    "pluginApi": "^1.1.0"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "vue",
+        "name": {
+          "default": "Vue",
+          "zh-CN": "Vue"
+        },
+        "scopeName": "text.html.vue",
+        "grammar": "syntaxes/vue.tmLanguage.json",
+        "extensions": ["vue"]
+      }
+    ]
+  }
+}
