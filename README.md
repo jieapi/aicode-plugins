@@ -10,6 +10,7 @@ AiCode 官方插件 monorepo。每个一级子目录是一个独立插件，插�
 - `cpa-gateway`：CPA Gateway
 - `desktop-pet`：Desktop Pet
 - `github`：GitHub（PR / Issue / Actions 面板，基于容器内 gh CLI）
+- `kilo-gateway`：Kilo Gateway（接入 ai-gateway.kilo.ai，自动注册免费模型）
 - `lm-fingerprint`：LLM Fingerprint Detector（模型指纹检测，用已配置供应商采样整数，本地比对 lmfpd 参考库）
 - `magpie-gateway`：Magpie Gateway（在容器内运行 magpie 网关）
 - `newapi-gateway`：New API Gateway（在容器内运行 New API 网关）

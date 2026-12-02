@@ -1,0 +1,100 @@
+{
+  "manifestVersion": 1,
+  "id": "jieapi.kilo-gateway",
+  "name": {
+    "default": "Kilo Gateway",
+    "zh-CN": "Kilo 网关"
+  },
+  "version": "0.1.0",
+  "publisher": "jieapi",
+  "repository": "https://github.com/jieapi/aicode-plugins",
+  "description": {
+    "default": "Connects Kilo AI Gateway (ai-gateway.kilo.ai) as an OpenAI-compatible provider, scans free models on startup and registers them automatically.",
+    "zh-CN": "把 Kilo AI Gateway（ai-gateway.kilo.ai）接入为 OpenAI 兼容提供商，插件启动时扫描免费模型并自动注册。免费模型可匿名使用，填写 Kilo API Key 后走账号额度。"
+  },
+  "license": "MIT",
+  "icon": "icons/icon.png",
+  "engines": {
+    "pluginApi": "^1.0.0"
+  },
+  "runtime": {
+    "type": "javascript",
+    "entry": "dist/main.js",
+    "resident": true
+  },
+  "contributes": {
+    "configPage": "dist/pages/config.html",
+    "providers": [
+      {
+        "id": "kilo",
+        "name": {
+          "default": "Kilo Gateway",
+          "zh-CN": "Kilo 网关"
+        },
+        "description": {
+          "default": "Local proxy on 127.0.0.1:3987 for ai-gateway.kilo.ai, exposing its free models over an OpenAI-compatible API.",
+          "zh-CN": "本机 127.0.0.1:3987 的转发代理，把 ai-gateway.kilo.ai 的免费模型暴露为 OpenAI 兼容接口。"
+        },
+        "format": "openai",
+        "baseUrl": "http://127.0.0.1:3987/v1"
+      }
+    ],
+    "hooks": [
+      {
+        "id": "boot",
+        "event": "app.started",
+        "handler": "hooks.boot"
+      },
+      {
+        "id": "enabled",
+        "event": "plugin.enabled",
+        "handler": "hooks.enabled"
+      },
+      {
+        "id": "disabled",
+        "event": "plugin.disabled",
+        "handler": "hooks.disabled"
+      }
+    ],
+    "uiEntries": [
+      {
+        "id": "kilo-panel",
+        "title": {
+          "default": "Kilo Gateway",
+          "zh-CN": "Kilo 网关"
+        },
+        "slot": "drawer.footer",
+        "page": "dist/pages/config.html",
+        "icon": "cloud"
+      }
+    ],
+    "tools": [
+      {
+        "id": "status",
+        "title": {
+          "default": "Kilo gateway status",
+          "zh-CN": "Kilo 网关状态"
+        },
+        "description": {
+          "default": "Show the local Kilo proxy status, registered free models and the last scan result.",
+          "zh-CN": "查看 Kilo 本地代理状态、已注册的免费模型与最近一次扫描结果。"
+        },
+        "inputSchema": "schemas/status.input.json",
+        "handler": "tools.status"
+      },
+      {
+        "id": "scan",
+        "title": {
+          "default": "Scan Kilo free models",
+          "zh-CN": "扫描 Kilo 免费模型"
+        },
+        "description": {
+          "default": "Scan ai-gateway.kilo.ai now and register currently free models into the Kilo provider.",
+          "zh-CN": "立即扫描 ai-gateway.kilo.ai，把当前免费模型注册进 Kilo 提供商。"
+        },
+        "inputSchema": "schemas/scan.input.json",
+        "handler": "tools.scan"
+      }
+    ]
+  }
+}
