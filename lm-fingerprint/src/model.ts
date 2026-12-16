@@ -47,8 +47,12 @@ interface ModelList {
   models?: ModelInfo[];
 }
 
+interface ModelHandle {
+  id: string;
+}
+
 interface HandleCreated {
-  handle?: string;
+  handle?: ModelHandle | string;
   handleId?: string;
 }
 
@@ -91,7 +95,13 @@ export async function sampleModel(options: SampleOptions): Promise<SampleResult>
   if (options.effort) params.reasoningEffort = options.effort;
 
   const created = await hostCall<HandleCreated>('host.model.create', { providerId, model });
-  const handleId = created?.handle ?? created?.handleId;
+  const handle = created?.handle;
+  const handleId =
+    typeof handle === 'string'
+      ? handle
+      : typeof handle?.id === 'string'
+        ? handle.id
+        : created?.handleId;
   if (!handleId) throw new Error('宿主没有返回模型句柄');
 
   try {

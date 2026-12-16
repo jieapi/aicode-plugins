@@ -4,15 +4,20 @@
   "version": "0.2.5",
   "description": "AiCode plugin: language-model fingerprint detection via lmfpd",
   "scripts": {
-    "build": "node build.mjs",
+    "build": "node build.mjs && node build-pages.mjs",
+    "build:runtime": "node build.mjs",
+    "build:pages": "node build-pages.mjs",
     "watch": "node build.mjs --watch",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "devDependencies": {
     "@jieapi/plugin-sdk": "^0.1.0",
     "@types/node": "^18.19.130",
+    "@vitejs/plugin-vue": "^5.2.4",
     "esbuild": "^0.28.2",
     "lmfpd-sdk": "0.2.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vite": "^5.4.21",
+    "vue": "^3.5.45"
   }
 }

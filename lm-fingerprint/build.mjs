@@ -1,5 +1,4 @@
 import { build, context } from 'esbuild';
-import { cpSync, existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -36,13 +35,3 @@ if (args.has('--watch')) {
   await build(options);
   console.log(`构建完成 -> ${path.relative(process.cwd(), outfile)}`);
 }
-
-function copyPages() {
-  const source = path.join(process.cwd(), 'src/pages');
-  if (!existsSync(source)) return;
-  const target = path.join(process.cwd(), 'dist/pages');
-  cpSync(source, target, { recursive: true });
-  console.log(`页面 -> ${path.relative(process.cwd(), target)}`);
-}
-
-copyPages();
