@@ -1,7 +1,7 @@
 {
   "name": "aicode-plugin-lm-fingerprint",
   "private": true,
-  "version": "0.2.5",
+  "version": "0.3.0",
   "description": "AiCode plugin: language-model fingerprint detection via lmfpd",
   "scripts": {
     "build": "node build.mjs && node build-pages.mjs",

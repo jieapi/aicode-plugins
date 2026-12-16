@@ -5,7 +5,7 @@
     "default": "LLM Fingerprint Detector",
     "zh-CN": "模型指纹检测"
   },
-  "version": "0.2.5",
+  "version": "0.3.0",
   "publisher": "jieapi",
   "repository": "https://github.com/jieapi/aicode-plugins",
   "description": {
