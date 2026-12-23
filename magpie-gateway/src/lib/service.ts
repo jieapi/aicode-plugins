@@ -119,7 +119,25 @@ async function tailLog(maxBytes: number): Promise<string> {
   }
 }
 
+/**
+ * 1.0.0 宿主按清单 `contributes.providers` 注册，没有这个方法；
+ * 1.1.0 起宿主不再读清单声明，提供商只能在运行时登记。
+ */
+async function registerProvider(): Promise<void> {
+  try {
+    await hostCall('host.providers.register', {
+      providerId: PROVIDER_ID,
+      name: 'Magpie Gateway',
+      format: 'openai',
+      baseUrl: `http://127.0.0.1:${PORT}/v1`
+    });
+  } catch {
+    /* 1.0.0 宿主已按清单注册，忽略 METHOD_UNKNOWN */
+  }
+}
+
 export async function syncProviderKey(): Promise<boolean> {
+  await registerProvider();
   try {
     await hostCall('host.providers.setApiKey', { providerId: PROVIDER_ID, apiKey: CLIENT_API_KEY });
     return true;
@@ -133,6 +151,7 @@ export async function syncProviderKey(): Promise<boolean> {
 export async function syncProviderModels(): Promise<{ added: number; total: number }> {
   const models = await fetchModels(true);
   if (models.length === 0) return { added: 0, total: 0 };
+  await registerProvider();
   let existing: string[] = [];
   try {
     const result = await hostCall<{ models: Array<{ model: string }> }>('host.providers.listModels', {

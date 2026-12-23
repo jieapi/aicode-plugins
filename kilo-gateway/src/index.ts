@@ -1,4 +1,4 @@
-import { definePlugin, type PluginHandler } from '@jieapi/plugin-sdk';
+import { definePlugin, hostCall, type PluginHandler } from '@jieapi/plugin-sdk';
 
 import { BASE_URL, PORT, PROVIDER_ID, errorText, log } from './lib/env';
 import { startProxy, stopProxy } from './lib/proxy';
@@ -40,9 +40,27 @@ async function statusPayload(): Promise<Record<string, unknown>> {
   };
 }
 
+/**
+ * 1.0.0 宿主按清单 `contributes.providers` 注册，没有这个方法；
+ * 1.1.0 起宿主不再读清单声明，提供商只能在运行时登记。
+ */
+async function registerProvider(): Promise<void> {
+  try {
+    await hostCall('host.providers.register', {
+      providerId: PROVIDER_ID,
+      name: 'Kilo Gateway',
+      format: 'openai',
+      baseUrl: BASE_URL
+    });
+  } catch {
+    /* 1.0.0 宿主已按清单注册，忽略 METHOD_UNKNOWN */
+  }
+}
+
 async function bootstrap(): Promise<void> {
   await ensureDirs();
   rt.token = await loadApiKey();
+  await registerProvider();
   try {
     await startProxy(() => rt.token);
   } catch (error) {
