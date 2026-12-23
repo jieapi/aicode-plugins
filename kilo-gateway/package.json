@@ -1,6 +1,6 @@
 {
   "name": "aicode-kilo-gateway",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "AiCode 插件：把 Kilo AI Gateway 接入为 OpenAI 兼容提供商并自动注册免费模型",
   "scripts": {

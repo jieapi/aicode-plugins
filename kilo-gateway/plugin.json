@@ -5,7 +5,7 @@
     "default": "Kilo Gateway",
     "zh-CN": "Kilo 网关"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "jieapi",
   "repository": "https://github.com/jieapi/aicode-plugins",
   "description": {
