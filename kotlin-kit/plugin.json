@@ -1,0 +1,42 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jieapi/AiCode/main/plugins/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "id": "jieapi.kotlin-kit",
+  "name": {
+    "default": "Kotlin Kit",
+    "zh-CN": "Kotlin 构建台"
+  },
+  "version": "2.1.8",
+  "publisher": "jieapi",
+  "repository": "https://github.com/jieapi/aicode-plugins",
+  "description": {
+    "default": "Kotlin and Android build workbench: buildType (debug, release, beta or custom) and flavor variant matrix, custom tasks, diagnostics, test reports, system-installer APK install and optional Shizuku device controls.",
+    "zh-CN": "Kotlin / Android 构建工作台：识别 debug、release、beta 等自定义构建类型与 Flavor 变体，支持自定义任务、编译诊断、测试报告、系统安装器安装构建产物，以及可选 Shizuku 免 adb 调试。"
+  },
+  "license": "MIT",
+  "icon": "hammer",
+  "engines": {
+    "pluginApi": "^1.0.0"
+  },
+  "contributes": {
+    "shizuku": {
+      "purpose": "以系统 shell 身份安装当前项目构建的 APK、查询测试应用安装状态与版本、启动或停止测试应用、读取应用 logcat 及经确认后卸载测试包，免用容器内 adb 连接。"
+    },
+    "workspaceTools": [
+      {
+        "id": "kotlin-project",
+        "title": {
+          "default": "Kotlin Kit",
+          "zh-CN": "Kotlin 构建台"
+        },
+        "description": {
+          "default": "Build Kotlin and Android projects by variant, flavor and task, inspect results and artifacts.",
+          "zh-CN": "按变体、Flavor 和任务构建 Kotlin / Android 项目，查看诊断、测试与产物。"
+        },
+        "icon": "hammer",
+        "category": "构建",
+        "pageFile": "dist/pages/index.html"
+      }
+    ]
+  }
+}

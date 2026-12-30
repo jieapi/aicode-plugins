@@ -1,0 +1,67 @@
+.kk-view {
+  --kk-scale: var(--aicode-font-scale, 1);
+  --kk-bg: var(--aicode-page-bg, var(--aicode-bg, #f4f5f7));
+  --kk-surface: var(--aicode-card-surface, var(--aicode-surface, #ffffff));
+  --kk-surface-plain: var(--aicode-surface, #ffffff);
+  --kk-surface-variant: var(--aicode-surface-variant, #eaf4ff);
+  --kk-surface-2: var(--aicode-surface-variant, #eaf4ff);
+  --kk-capsule: color-mix(in srgb, var(--aicode-surface-variant, #eaf4ff) 93%, var(--aicode-on-surface, #0f172a) 7%);
+  --kk-text: var(--aicode-on-surface, #0f172a);
+  --kk-muted: var(--aicode-on-surface-variant, #475569);
+  --kk-subtle: var(--aicode-subtle-text, color-mix(in srgb, var(--kk-muted) 78%, var(--kk-surface)));
+  --kk-border: var(--aicode-subtle-border, var(--aicode-outline-soft, #e5e5ea));
+  --kk-primary: var(--aicode-primary, #2563eb);
+  --kk-primary-soft: var(--aicode-primary-soft, color-mix(in srgb, var(--kk-primary) 12%, transparent));
+  --kk-on-primary: var(--aicode-on-primary, #ffffff);
+  --kk-success: var(--aicode-success, #22c55e);
+  --kk-warning: var(--aicode-warning, #f59e0b);
+  --kk-error: var(--aicode-error, #dc2626);
+  --kk-font: var(--aicode-font-sans, system-ui, -apple-system, "Noto Sans CJK SC", sans-serif);
+  --kk-mono: var(--aicode-font-mono, ui-monospace, "Roboto Mono", monospace);
+  --kk-radius: var(--aicode-radius-lg, 14px);
+  color: var(--kk-text);
+  background: var(--kk-bg);
+  font-family: var(--kk-font);
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.kk-view *,
+.kk-view *::before,
+.kk-view *::after {
+  box-sizing: border-box;
+}
+
+.kk-view button,
+.kk-view input,
+.kk-view select,
+.kk-view textarea {
+  font-family: inherit;
+}
+
+.kk-spin {
+  animation: kk-spin 0.9s linear infinite;
+}
+
+@keyframes kk-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (min-width: 680px) {
+  .kk-two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kk-view *,
+  .kk-view *::before,
+  .kk-view *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "aicode-plugin-kotlin-kit",
+  "private": true,
+  "version": "2.1.8",
+  "description": "Kotlin and Android build workbench for AiCode",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "verify": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@jieapi/plugin-sdk": "^0.3.0",
+    "@types/node": "^18.19.130",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "esbuild": "^0.28.2",
+    "typescript": "5.9.3",
+    "vite": "^5.4.21",
+    "vue": "^3.5.45",
+    "vue-router": "^4.6.5",
+    "vue-tsc": "3.1.8"
+  },
+  "dependencies": {
+    "fast-xml-parser": "4.5.7"
+  }
+}
